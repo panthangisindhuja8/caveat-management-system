@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Caveat System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="top-header">
+
+        <div class="header-inner">
+
+            <img src="{{ url_for('static',filename='logo.png') }}" class="logo">
+
+            <div class="header-text">
+
+                <h1>HIGH COURT</h1>
+
+                <h3>FOR THE STATE OF TELANGANA</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+
+        <a href="/">Caveat Entry</a>
+
+        <a href="/check">Caveat Check</a>
+
+        <a href="/wp_entry">WP Entry</a>
+
+        <a href="/wp_check">WP Check</a>
+
+    </div>
+
+    <!-- PAGE CONTENT -->
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>

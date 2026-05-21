@@ -1,0 +1,192 @@
+<!-- templates/check.html -->
+
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="search-container">
+
+    <h2>Check Caveat</h2>
+
+    <!-- SEARCH FIELDS -->
+    <div class="search-row">
+        <div>
+
+        <label>Caveat Category</label>
+
+        <select id="caveat_category">
+
+            <option value="">Select Category</option>
+
+            <option>WP</option>
+
+            <option>AS</option>
+
+            <option>SA</option>
+
+            <option>CCCA</option>
+
+            <option>CRP</option>
+            
+            <option>WA</option>
+
+
+        </select>
+
+    </div>
+
+        <div>
+            <label>District</label>
+
+            <select 
+                id="district"
+                onchange="loadCourts(this.value)"
+            >
+                <option value="">Select District</option>
+
+                <option>Hyderabad</option>
+                <option>Adilabad</option>
+                <option>Warangal</option>
+
+            </select>
+        </div>
+
+        <div>
+            <label>Court Name</label>
+
+            <select id="court_name">
+                <option value="">Select Court</option>
+            </select>
+        </div>
+
+    </div>
+
+    <!-- CASE DETAILS -->
+    <div class="search-row">
+
+        <div>
+            <label>Case Type</label>
+
+            <select id="case_type">
+                <option value="">Select Type</option>
+
+                <option>OS</option>
+                <option>AS</option>
+                <option>IA</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Case Number</label>
+            <input id="case_no">
+        </div>
+
+        <div>
+            <label>Case Year</label>
+            <input id="case_year">
+        </div>
+
+    </div>
+
+    <!-- CAVEATOR -->
+    <!-- <div class="search-row">
+
+        <div>
+            <label>Caveator Name</label>
+            <input id="caveator_name">
+        </div>
+
+    </div> -->
+
+    <!-- BUTTONS -->
+    <div class="button-row">
+
+        <button onclick="checkCaveat()">
+            Search
+        </button>
+
+        <button onclick="goBack()">
+            Back
+        </button>
+
+    </div>
+
+</div>
+
+<!-- RESULT SECTION -->
+<div id="resultSection" style="display:none;">
+
+    <h3 class="result-title">
+        CAVEAT DETAILS
+    </h3>
+
+    <table class="result-table">
+
+
+        <tr>
+
+            <td>CATEGORY</td>
+
+            <td id="r_category"></td>
+
+            <td>DATE</td>
+
+            <td id="r_date"></td>
+
+        </tr>
+
+
+        <tr>
+            <td>CAVEAT NUMBER</td>
+            <td id="r_no"></td>
+
+            <td>YEAR</td>
+            <td id="r_year"></td>
+        </tr>
+        
+       
+
+        <tr>
+            <td>DISTRICT</td>
+            <td id="r_district"></td>
+
+            <td>COURT NAME</td>
+            <td id="r_court"></td>
+
+        </tr>
+
+        <tr>
+            <td>CASE TYPE</td>
+            <td id="r_type"></td>
+
+            <td>CASE NUMBER</td>
+            <td id="r_case_no"></td>
+        </tr>
+
+        <tr>
+            <td>CASE YEAR</td>
+            <td id="r_case_year"></td>
+
+            <td>CAVEATOR NAME</td>
+            <td id="r_name"></td>
+        </tr>
+
+        <tr>
+            <td>BARCODE</td>
+            <td id="r_bar"></td>
+
+            <td>ADVOCATE NAME</td>
+            <td id="r_adv"></td>
+        </tr>
+        
+       
+        
+
+    </table>
+
+</div>
+
+<p id="notFound"></p>
+
+<script src="{{ url_for('static', filename='check.js') }}"></script>
+
+{% endblock %}

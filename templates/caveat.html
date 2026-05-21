@@ -1,0 +1,163 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="search-container">
+
+    <h2>Caveat Entry</h2>
+
+    <!-- ROW 1 -->
+    <div class="search-row">
+        
+        <div>
+
+        <label>Caveat Category</label>
+
+        <select id="caveat_category">
+
+            <option value="">Select Category</option>
+
+            <option>WP</option>
+
+            <option>AS</option>
+
+            <option>SA</option>
+
+            <option>CCCA</option>
+
+            <option>CRP</option>
+            
+            <option>WA</option>
+
+        </select>
+
+    </div>
+
+
+        <div>
+            <label>Caveat Number</label>
+            <input type="text" id="caveat_no" readonly>
+        </div>
+
+        <div>
+            <label>Year</label>
+            <input type="text" id="year" readonly>
+        </div>
+
+
+        <div>
+            <label>Date</label>
+            <input type="date" id="caveat_date">
+        </div>
+
+
+
+    </div>
+
+
+    <!-- ROW 2 -->
+    <div class="search-row">
+
+        <div>
+            <label>Case Type</label>
+
+            <select id="case_type">
+
+                <option value="">Select</option>
+                <option value="OS">OS</option>
+                <option value="AS">AS</option>
+                <option value="IA">IA</option>
+
+            </select>
+        </div>
+
+        <div>
+            <label>Case No</label>
+            <input type="text" id="case_no" placeholder="Enter Case No ">
+        </div>
+
+        <div>
+            <label>Case Year</label>
+            <input type="text" id="case_year" placeholder="Enter Case Year">
+        </div>
+
+    </div>
+
+
+    <!-- ROW 3 -->
+    <div class="search-row">
+
+        <div>
+            <label>District</label>
+
+            <select id="district" onchange="loadCourts(this.value)">
+
+                <option value="">Select</option>
+
+                <option value="Adilabad">Adilabad</option>
+
+                <option value="Hyderabad">Hyderabad</option>
+
+                <option value="Warangal">Warangal</option>
+
+            </select>
+        </div>
+
+        <div>
+            <label>Court Name</label>
+
+            <select id="court_name">
+
+                <option value="">Select Court</option>
+
+            </select>
+        </div>
+
+    </div>
+
+
+    <!-- ROW 4 -->
+    <div class="search-row">
+
+        <div>
+            <label>Caveator Name</label>
+            <input type="text" id="caveator_name" placeholder="Enter Caveator Name ">
+        </div>
+
+        <div>
+            <label>Bar Code</label>
+
+            <input type="text" id="barcode" placeholder="Enter Bar Code " oninput="getAdv(this.value)">
+        </div>
+
+        <div>
+            <label>Advocate Name</label>
+
+            <input type="text" id="adv_name" readonly>
+        </div>
+
+    </div>
+
+
+    <!-- BUTTONS -->
+    <div class="button-row">
+
+        <button type="button" onclick="saveCaveat()">
+            Save
+        </button>
+
+        <button type="button" onclick="newEntry()">
+            New Entry
+        </button>
+
+        <button type="button" onclick="goCheck()">
+            Check
+        </button>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='caveat.js') }}"></script>
+
+{% endblock %}

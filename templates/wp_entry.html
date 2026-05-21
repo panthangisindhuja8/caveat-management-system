@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="search-container">
+
+    <h2>WP Caveat Entry</h2>
+
+
+    <!-- AUTO GENERATED ROW -->
+    <div class="search-row">
+
+        <div>
+            <label>Caveat Number</label>
+
+            <input type="text" id="caveat_no" readonly>
+        </div>
+
+        <div>
+            <label>Year</label>
+
+            <input type="text" id="year" readonly>
+        </div>
+
+    </div>
+
+
+    <!-- DETAILS ROW -->
+    <div class="search-row">
+
+
+        <!-- CATEGORY -->
+
+
+
+    <div>
+
+        <label>Caveat Category</label>
+
+        <select id="caveat_category">
+
+            <option value="">Select Category</option>
+
+            <option>WP</option>
+
+            <option>AS</option>
+
+            <option>SA</option>
+
+            <option>CCCA</option>
+
+            <option>CRP</option>
+            
+            <option>WA</option>
+
+        </select>
+
+    </div>
+
+
+        <div>
+            <label>Caveator Name</label>
+
+            <input type="text" id="caveator_name" placeholder="Enter Caveator Name" required>
+        </div>
+
+        <div>
+            <label>District</label>
+
+            <select id="district" required>
+
+                <option value="">Select</option>
+                <option>Hyderabad</option>
+                <option>Warangal</option>
+                <option>Adilabad</option>
+
+            </select>
+        </div>
+
+    </div>
+
+
+    <!-- TEXT AREA -->
+    <div class="text-area-box">
+
+        <label>Caveat Text</label>
+
+        <textarea id="caveat_text" required></textarea>
+
+    </div>
+
+
+    <!-- BUTTONS -->
+    <div class="button-row">
+
+        <button onclick="saveWpCaveat()">
+            Save
+        </button>
+
+        <button onclick="newWpEntry()">
+            New Entry
+        </button>
+
+        <button onclick="goWpCheck()">
+            Check
+        </button>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='wp_entry.js') }}"></script>
+
+{% endblock %}
